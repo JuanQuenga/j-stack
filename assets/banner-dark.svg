@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="j-stack: agent skills by Juan Quenga">
+  <style>
+    .bg { fill: #0e0f11; }
+    .grid { stroke: #ffffff; stroke-opacity: .05; }
+    .ink { fill: #f2f2f0; }
+    .sub { fill: #9a9a96; }
+    .l1 { fill: #c8102e; } .l2 { fill: #e4e3df; } .l3 { fill: #4a4a46; }
+    text { font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" class="grid"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="320" rx="20" class="bg"/>
+  <rect width="1200" height="320" rx="20" fill="url(#g)"/>
+  <g transform="translate(120 74)">
+    <path d="M0 112 L72 140 L144 112 L72 84 Z" class="l3"/>
+    <path d="M0 80 L72 108 L144 80 L72 52 Z" class="l2"/>
+    <path d="M0 48 L72 76 L144 48 L72 20 Z" class="l1"/>
+  </g>
+  <text x="320" y="172" font-size="96" font-weight="700" letter-spacing="-3" class="ink">j-stack</text>
+  <text x="324" y="222" font-size="24" class="sub">agent skills for building real things, measured</text>
+</svg>

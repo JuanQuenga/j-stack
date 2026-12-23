@@ -1,0 +1,10 @@
+{
+  "name": "j-stack",
+  "version": "0.2.0",
+  "description": "Juan Quenga's agent skills: car-replica, for photo-accurate 3D car models.",
+  "author": { "name": "Juan Quenga", "url": "https://github.com/JuanQuenga" },
+  "homepage": "https://github.com/JuanQuenga/j-stack",
+  "repository": "https://github.com/JuanQuenga/j-stack",
+  "license": "MIT",
+  "keywords": ["skills", "3d", "car", "photogrammetry", "blender", "autometrology"]
+}

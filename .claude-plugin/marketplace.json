@@ -1,0 +1,13 @@
+{
+  "name": "j-stack",
+  "owner": { "name": "Juan Quenga", "url": "https://github.com/JuanQuenga" },
+  "metadata": { "description": "Juan Quenga's agent skills." },
+  "plugins": [
+    {
+      "name": "j-stack",
+      "source": "./",
+      "description": "Agent skills by Juan Quenga, starting with car-replica.",
+      "category": "productivity"
+    }
+  ]
+}

@@ -1,58 +1,54 @@
 ---
 name: car-replica
-description: Builds an accurate, photorealistic 3D replica of a real car from photographs using the autometrology toolkit, with solved cameras, parametric geometry and side-by-side comparison rounds. Use when the user asks to model, replicate or reconstruct a specific car (year, make, model, trim) in 3D, or mentions autometrology, car photogrammetry or a car GLB.
+description: "Build an accurate, photorealistic 3D replica of a real car from photographs: solve the cameras, build parametric geometry from shared character curves, and regress every view each round until it holds up side by side. Use when asked to model, replicate, reconstruct or 3D-print a specific car (year, make, model, trim), or when a car GLB, autometrology or photo-matched car modeling comes up."
 ---
 
-# Car replica
+# Car Replica
 
-Build editable geometry that matches real photos when rendered from the same cameras. The likeness has to come from the geometry. Never paste photos onto the model as textures or billboards.
+The geometry carries the likeness. Every claim about shape has to survive a render from the photo's own solved camera, set next to that photo.
 
-## Setup
+**Why:** A car looks right from one angle long before it is right. Silhouettes hide flat doors, dropped creases and missing wheels; a single good view hides a broken neighbor. Only the same model, in every calibrated camera at once, exposes those errors.
 
-1. Confirm the car (year, make, model, trim) and where the photos come from: a folder the user gives, or real photos you find.
-2. Clone and install the toolkit, then read its `SKILL.md` and `docs/your-car.md` in full. Follow that workflow.
-   ```sh
-   git clone https://github.com/JuanQuenga/autometrology.git
-   cd autometrology && python -m venv .venv && . .venv/bin/activate
-   python -m pip install -e '.[ray]'
-   ```
-3. Run the README's Chrysler example once to prove the commands work here. Blender is needed for renders and Python 3.10+ for the CLI.
+This skill runs the campaign. The **autometrology** skill holds the measuring method; load it first. If it is not installed, read `SKILL.md` from https://github.com/JuanQuenga/autometrology and install the CLI (`python -m pip install -e '.[ray]'` in a clone). Blender is required for renders.
 
-## References
+## Pin the specimen before collecting anything
 
-- One stock, unmodified car is the main reference. Keep other cars' galleries separate and use them only as checks: trim and model years differ.
-- Cover every angle: front, rear, profile, all four 3/4 views, and close-ups of lamps, grille, wheels and arches.
-- Photos of loose factory parts (a bare bumper, a fender) are the best evidence for surface shape.
-- Record the factory dimensions: length, width, height, wheelbase, front and rear track, tire sizes, wheel diameter.
+- Name one physical car: year, make, model, trim, paint. Use the user's photos if they have any (one walkaround of one car beats any web gallery).
+- Look up the factory dimensions: length, width, height, wheelbase, both tracks, tire sizes, rim diameter. These anchor the scale.
+- Cover every angle (front, rear, both profiles, all four 3/4 views) plus close-ups of lamps, grille, arches and wheels.
+- Gather photos of loose factory parts (a bare fascia, a fender on a shelf). They show sections and returns that an assembled car hides.
+- Keep other cars in separate galleries, used only as checks. Trim and model years differ (another car's badge sat 240 mm further forward than ours; moving the camera to match it would have broken the door).
+- Never use AI-generated or rendered images as metric references. They invent seams and drift proportions between angles.
 
-## Order of work
+## Freeze the cameras before any geometry
 
-- [ ] **Cameras first.** Fit them with `board` and `calibrate`, anchored to wheelbase, track and rim size. Keep five clicked points out of the fit as checks. Show the user the projected rims on the photos before building any panels.
-- [ ] **Parametric geometry.** Build it as code (Python, exported to GLB) so proportions change with numbers. No raw photogrammetry meshes.
-- [ ] **One area at a time:** stance and overall body, roof and glass, hood and fenders, bumpers and lamps, wheels and brakes, then trim. Don't polish details while proportions are wrong.
-- [ ] **Character lines as continuous 3D curves.** Trace the shoulder line, arch edges and hood seams across several photos, then build surfaces from those curves. A line along the door often runs past the wheel arch into the bumper, so follow it to its end.
+1. Fit cameras with autometrology `board` → `calibrate` → `overlay`, anchored to wheelbase, track and rim radius.
+2. Hold out at least five clicked points from the fit, and check them after it.
+3. Show the user the projected rims on the photos and get a yes before building panels (a bad camera makes every later surface wrong in a way that looks like a modeling error).
+4. Version the calibration. If it changes, re-run everything derived from it.
 
-## Every round
+## Build from curves, not corrections
 
-1. Render from every solved camera in Blender. Save side-by-side and overlay images to `./compare/roundN/`.
-2. List the five biggest mismatches like a car designer, in this order: proportions, silhouette, surfaces, details, materials. Fix the biggest first.
-3. Check reflections under studio and zebra-stripe lighting. Wavy reflections mean a bad surface: rebuild it instead of stacking correction layers on top.
-4. Use depth estimates (Depth Pro and similar) only for broad shape. They smooth out creases and moldings.
-5. Log scores and what changed to `./compare/scores.md`.
+- Write the body as code (Python, exported to GLB) so proportions move with numbers. Don't ship raw photogrammetry meshes or image-to-3D output; a CAD app is optional.
+- Order: stance and main volumes → roof and glass → hood and fenders → bumpers and lamps → wheels and brakes → trim. Don't polish detail while proportions are wrong.
+- Trace each character line (shoulder, arch crowns, hood seams) as one continuous 3D curve across several calibrated views, then loft surfaces from it. Follow each line to its real end: a door shoulder line often runs past the arch into the bumper.
+- When a surface reflects wrong, rebuild it from curves. Never stack a correction layer fitted to glints or depth on top (those layers wrinkle, and every layer above inherits the wrinkle).
+- Depth estimators give broad crown and taper only. They flatten creases and moldings.
 
-Areas that usually fail: the rear end, wheel arches and stance, glass shape, the fender-to-headlamp corner, and light signatures.
+## Regress every view, every round
 
-## Finish
+1. Render every solved camera in Blender under matched lighting. Write side-by-sides and 50% overlays to `compare/roundN/`.
+2. Critique like a car designer: the five worst mismatches, ranked proportions → silhouette → surfaces → details → materials. Circle them on the image.
+3. Fix the worst first. Revert any change that improves one view by breaking another.
+4. Check reflections in a black studio with zebra stripes. Smooth flow is the bar for surface quality; a good silhouette is not.
+5. Append scores and the change to `compare/scores.md` (format in `references/round-review.md`).
 
-Stop when the model holds up side by side from every angle. Deliver:
+Keep a full rebuild plus one render under a minute or so. A slow loop gets fewer rounds, and the number of rounds is what drives quality.
 
-- the `.glb` and the source scripts
-- the comparison gallery
-- the `autometrology verify` report
-- the offline viewer (`autometrology viewer`)
+## Finish with artifacts, not a summary
 
-Keep reference photos local unless their license allows sharing. Credit autometrology as its `CREDITS.md` requires.
+Stop when every view holds up side by side, and say which areas remain inferred rather than observed. Deliver the `.glb` and source scripts, the comparison gallery, the `autometrology verify` report and the offline `viewer` HTML.
 
-## Worked example
+Keep reference photos local unless their license allows redistribution. Credit autometrology as its `CREDITS.md` requires.
 
-The 2010 Chrysler 300C SRT8 built this way: https://github.com/JuanQuenga/chrysler-300c-srt8
+Failure modes from the 2010 Chrysler 300C SRT8 build, with numbers: `references/lessons.md`. Worked example: https://github.com/JuanQuenga/chrysler-300c-srt8
