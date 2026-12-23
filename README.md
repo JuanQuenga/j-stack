@@ -61,7 +61,7 @@ Use the car-replica skill to build a 2015 Dodge Charger SRT 392. My photos are i
 |---|---|
 | **Needs** | Python 3.10+, Blender, the [autometrology](https://github.com/JuanQuenga/autometrology) CLI |
 | **Delivers** | `.glb` + source scripts, comparison gallery, `verify` report, offline viewer |
-| **Built from** | The [2010 Chrysler 300C SRT8](https://github.com/JuanQuenga/chrysler-300c-srt8) build: 9+ rounds, 130+ matched views |
+| **Built from** | The [2010 Chrysler 300C SRT8](https://github.com/JuanQuenga/chrysler-300c-srt8) build: 10 rounds, 130+ matched views |
 | **Extras** | [`lessons.md`](skills/car-replica/references/lessons.md): the build's failure modes, with numbers · [`round-review.md`](skills/car-replica/references/round-review.md): how to critique and score a round |
 
 ## How these skills are written
