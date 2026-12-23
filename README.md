@@ -8,7 +8,13 @@ Juan Quenga's agent skills.
 
 ## Install
 
-Copy a skill folder into your agent's skills directory:
+One command, for Claude Code, Codex, Cursor and other agents. It asks which agents to install for:
+
+```sh
+npx skills add JuanQuenga/j-stack
+```
+
+`bunx skills add JuanQuenga/j-stack` works too. Or copy a skill folder by hand:
 
 ```sh
 git clone https://github.com/JuanQuenga/j-stack.git
